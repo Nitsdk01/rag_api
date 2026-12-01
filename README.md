@@ -1,4 +1,5 @@
 RAG Question-Answering API
+
 A small Retrieval-Augmented Generation (RAG) API built with FastAPI. It answers questions only from its documents, cites the source chunk, and refuses when it doesn't know.
 
 How it works
