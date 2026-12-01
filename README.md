@@ -31,6 +31,16 @@ Example
 Request
 
 { "question": "How are billing problems detected?" }
+
+
 Response
 
 {
+  "question": "How are billing problems detected?",
+  "answer": "Billing problems are detected when the agent identifies mismatches between invoice amounts and purchase orders.",
+  "sources": ["invoice_policy.txt (chunk 1)"]
+}
+Next steps
+Docker container and live deployment
+Load and chunk real documents with overlap
+Evaluation (faithfulness, relevance) and token/cost tracking
