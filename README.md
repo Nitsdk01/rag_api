@@ -44,3 +44,5 @@ Next steps
 Docker container and live deployment
 Load and chunk real documents with overlap
 Evaluation (faithfulness, relevance) and token/cost tracking
+
+Live demo: https://rag-api-qs69.onrender.com/docs (Free tier: the first request after inactivity may take up to a minute.)
