@@ -4,11 +4,13 @@ from dotenv import load_dotenv
 from groq import Groq
 from fastembed import TextEmbedding
 
-load_dotenv()
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+load_dotenv(os.path.join(BASE_DIR,".env"))
 client = Groq(api_key=os.getenv("GROQ_API_KEY"))
 
 # Same MiniLM model, run with ONNX instead of torch
-embedder = TextEmbedding("sentence-transformers/all-MiniLM-L6-v2", cache_dir="models")
+embedder = TextEmbedding("sentence-transformers/all-MiniLM-L6-v2", cache_dir=os.path.join(BASE_DIR,"models"))
 
 
 def embed(text):
