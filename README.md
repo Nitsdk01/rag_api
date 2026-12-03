@@ -46,3 +46,31 @@ Load and chunk real documents with overlap
 Evaluation (faithfulness, relevance) and token/cost tracking
 
 Live demo: https://rag-api-qs69.onrender.com/docs (Free tier: the first request after inactivity may take up to a minute.)
+
+
+
+MCP server (use it from AI assistants)
+The same RAG pipeline is also exposed as an MCP server (mcp_server.py), so AI assistants like Claude Desktop can discover and call it as tools.
+
+Tool	Returns	Use when
+ask_documents(question)	A grounded answer plus its sources	The user just wants an answer
+search_documents(question, k=3)	Raw chunks with source, chunk ID and score	The assistant wants to read the evidence itself
+Test with MCP Inspector
+npx @modelcontextprotocol/inspector .venv/bin/python mcp_server.py
+Connect to Claude Desktop
+Settings → Developer → Edit Config, then add (use your own full paths):
+
+{
+  "mcpServers": {
+    "rag-docs": {
+      "command": "/full/path/to/rag_project/.venv/bin/python",
+      "args": ["/full/path/to/rag_project/mcp_server.py"]
+    }
+  }
+}
+Quit Claude Desktop fully (Cmd + Q) and reopen it. Then ask something like "How does the invoice agent detect billing problems? Use my documents."
+
+Notes
+
+Pinned to mcp<2, because version 2 renamed FastMCP.
+Paths in rag.py are built from _file_, because Claude Desktop starts the server from a different working folder.
